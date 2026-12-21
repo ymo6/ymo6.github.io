@@ -18,6 +18,25 @@
     --panel:   #ffffff;
     --bg:      #f7f7f8;
   }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent:  #c5494b;
+      --text:    #c6cbd0;
+      --muted:   #8b9399;
+      --rule:    #2b3136;
+      --panel:   #1a1e21;
+      --bg:      #15181b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent:  #c5494b;
+    --text:    #c6cbd0;
+    --muted:   #8b9399;
+    --rule:    #2b3136;
+    --panel:   #1a1e21;
+    --bg:      #15181b;
+  }
+
   * { box-sizing: border-box; }
   body {
     margin: 0; padding: 18px 20px 26px;
@@ -41,12 +60,12 @@
     letter-spacing: .1em; text-transform: uppercase;
   }
   .chip .t { font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
-  .chip[aria-current="true"] { color: var(--text); background: #eceef0; }
+  .chip[aria-current="true"] { color: var(--text); background: var(--rule); }
   .chip[aria-current="true"] .n { color: var(--accent); }
   .chip:hover { color: var(--text); }
   .arrow { color: #d2d6d9; font-size: 20px; padding: 0 2px; user-select: none; }
 
-  .bar { height: 2px; background: #e6e8ea; border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
+  .bar { height: 2px; background: var(--rule); border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
   .bar span { display: block; height: 100%; width: 0; background: var(--accent); }
   .bar.run span { transition: width var(--dur, 5s) linear; }
 
@@ -93,7 +112,7 @@
   }
   .foot button {
     font: inherit; font-weight: 600; color: var(--text);
-    background: #fff; border: 1px solid #cfd4d8; border-radius: 6px;
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
     padding: 4px 11px; cursor: pointer;
   }
   .foot button:hover { border-color: var(--accent); color: var(--accent); }
@@ -171,8 +190,23 @@
   'use strict';
 
   var STEP_MS = 3000;
-  var FONT = { family: '"Source Sans 3", Helvetica, Arial, sans-serif', size: 10, color: '#5c6368' };
-  var ACCENT = '#8c1515', BLUE = '#2f6f9f', GREY = '#c2c8cc';
+  var css = function (n, fb) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    return v || fb;
+  };
+  var FONT, ACCENT, BLUE, GREY, GRID;
+  function readTheme() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.getAttribute('data-theme') &&
+       window.matchMedia('(prefers-color-scheme: dark)').matches);
+    FONT = { family: '"Source Sans 3", Helvetica, Arial, sans-serif', size: 10,
+             color: css('--muted', dark ? '#8b9399' : '#5c6368') };
+    ACCENT = css('--accent', dark ? '#c5494b' : '#8c1515');
+    BLUE = dark ? '#6fa3cc' : '#2f6f9f';
+    GREY = dark ? '#4a5157' : '#c2c8cc';
+    GRID = dark ? '#262b30' : '#eef0f2';
+  }
+  readTheme();
 
   var BASE = {
     displayModeBar: false, responsive: true,
@@ -184,8 +218,8 @@
       margin: { l: 46, r: 8, t: 6, b: 34 },
       font: FONT, showlegend: false,
       paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-      xaxis: { automargin: true, zeroline: false, gridcolor: '#eef0f2' },
-      yaxis: { automargin: true, zeroline: false, gridcolor: '#eef0f2' },
+      xaxis: { automargin: true, zeroline: false, gridcolor: GRID },
+      yaxis: { automargin: true, zeroline: false, gridcolor: GRID },
       hoverlabel: { font: { family: FONT.family, size: 11 } }
     };
     Object.keys(extra || {}).forEach(function (k) {
@@ -442,6 +476,24 @@
     catch (e) { /* not embedded */ }
   }
   window.postWalkthroughHeight = postHeight;
+
+  /* The page that embeds us owns the theme switch; it cannot reach into this
+     document, so it sends the choice and we redraw the figures in it. */
+  window.addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'walkthrough:theme') return;
+    var th = e.data.theme === 'dark' ? 'dark' : 'light';
+    if (document.documentElement.getAttribute('data-theme') === th) return;
+    document.documentElement.setAttribute('data-theme', th);
+    readTheme();
+    // the theme can arrive before the data does; the first draw will then
+    // simply use the colours we just read
+    if (!D) return;
+    drawn = { 0: false, 1: false, 2: false };   // colours are baked into each figure
+    show(step);
+    [0, 1, 2].forEach(function (i) { if (!drawn[i]) { DRAW[i](); drawn[i] = true; } });
+    fitAll();
+  });
+  try { window.parent.postMessage({ type: 'walkthrough:ready' }, '*'); } catch (e) {}
 
   var rt;
   window.addEventListener('resize', function () {

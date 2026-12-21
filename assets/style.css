@@ -15,6 +15,16 @@
   --bg:          #ffffff;
   --bg-alt:      #f7f7f7;
   --masthead-bg: #ffffff;
+  --panel:       #ffffff;
+  --card-bg:     #fcfcfc;
+  --avatar-bg:   #dfe3e6;
+  --accent:      #8c1515;
+  --accent-2:    #b83a3a;
+  --accent-hover:#6f1010;
+  --on-accent:   #ffffff;
+  --toggle-bg:   #494e52;
+  --toggle-bar:  #ffffff;
+  --shadow:      rgba(0, 0, 0, 0.08);
   --max:         1200px;
   --sidebar-w:   210px;
   --gap:         2.5rem;
@@ -81,7 +91,7 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
   display: none;
   margin-left: auto;
   width: 38px; height: 32px;
-  background: #494e52;
+  background: var(--toggle-bg);
   border: 0; border-radius: 3px;
   cursor: pointer;
   padding: 8px 9px;
@@ -89,7 +99,7 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
 .nav-toggle span {
   display: block;
   height: 2px;
-  background: #fff;
+  background: var(--toggle-bar);
   margin: 3px 0;
   border-radius: 1px;
 }
@@ -116,18 +126,18 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
   margin: 0 0 1.1rem;
   border-radius: 50%;
   overflow: hidden;
-  background: #dfe3e6;
+  background: var(--avatar-bg);
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .avatar-initials { display: none; }
 .avatar.avatar-fallback {
-  background: linear-gradient(140deg, #8c1515 0%, #b83a3a 100%);
+  background: linear-gradient(140deg, var(--accent) 0%, var(--accent-2) 100%);
 }
 .avatar.avatar-fallback .avatar-initials {
   display: flex;
   align-items: center; justify-content: center;
   width: 100%; height: 100%;
-  color: #fff;
+  color: var(--on-accent);
   font-size: 2.6rem; font-weight: 300; letter-spacing: 0.04em;
 }
 
@@ -229,10 +239,10 @@ p { margin: 0 0 0.95rem; }
 .cards { display: grid; gap: 1rem; }
 .card {
   border: 1px solid var(--rule);
-  border-left: 3px solid #8c1515;
+  border-left: 3px solid var(--accent);
   border-radius: 3px;
   padding: 1rem 1.15rem;
-  background: #fcfcfc;
+  background: var(--card-bg);
 }
 .card h3 { margin: 0 0 0.2rem; font-size: 1.08rem; }
 .card p { margin: 0 0 0.6rem; }
@@ -261,7 +271,7 @@ p { margin: 0 0 0.95rem; }
   border-radius: 3px;
   font-size: 0.8rem;
   color: var(--link);
-  background: #fff;
+  background: var(--panel);
 }
 .pub-links a:hover {
   text-decoration: none;
@@ -295,13 +305,13 @@ p { margin: 0 0 0.95rem; }
 .btn {
   display: inline-block;
   padding: 0.55rem 1.15rem;
-  background: #8c1515;
-  color: #fff !important;
+  background: var(--accent);
+  color: var(--on-accent) !important;
   border-radius: 3px;
   font-weight: 600;
   font-size: 0.95rem;
 }
-.btn:hover { background: #6f1010; text-decoration: none; }
+.btn:hover { background: var(--accent-hover); text-decoration: none; }
 
 .site-footer {
   margin-top: 3rem;
@@ -330,12 +340,12 @@ p { margin: 0 0 0.95rem; }
     top: 54px; right: 1.5rem;
     flex-direction: column;
     gap: 0;
-    background: #fff;
+    background: var(--panel);
     border: 1px solid var(--rule);
     border-radius: 3px;
     min-width: 170px;
     padding: 0.4rem 0;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    box-shadow: 0 6px 18px var(--shadow);
   }
   .site-nav.open { display: flex; }
   .site-nav a { padding: 0.5rem 1rem; border-bottom: 0; }
@@ -357,7 +367,7 @@ p { margin: 0 0 0.95rem; }
   border: 1px solid var(--rule);
   border-radius: 3px;
   overflow: hidden;
-  background: #fff;
+  background: var(--panel);
   margin-bottom: 1rem;
 }
 .demo-frame iframe {
@@ -385,7 +395,7 @@ p { margin: 0 0 0.95rem; }
   height: auto;
   border: 1px solid var(--rule);
   border-radius: 3px;
-  background: #fff;
+  background: var(--panel);
 }
 .figure figcaption {
   margin-top: 0.5rem;
@@ -429,4 +439,85 @@ p { margin: 0 0 0.95rem; }
   margin: 0.9rem 0 0;
   color: var(--text-muted);
   font-size: 0.85rem;
+}
+
+/* ===========================================================
+   Dark mode. Follows the OS by default; [data-theme] on <html>
+   overrides it in either direction when the reader picks one.
+   =========================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text:        #c6cbd0;
+    --text-muted:  #8b9399;
+    --heading:     #e9edf0;
+    --link:        #7fb5db;
+    --link-hover:  #a9cfea;
+    --rule:        #2b3136;
+    --bg:          #15181b;
+    --bg-alt:      #1b1f23;
+    --masthead-bg: #15181b;
+    --panel:       #1a1e21;
+    --card-bg:     #1a1e21;
+    --avatar-bg:   #2a2f34;
+    --accent:      #c5494b;
+    --accent-2:    #8c1515;
+    --accent-hover:#d4585a;
+    --on-accent:   #ffffff;
+    --toggle-bg:   #c6cbd0;
+    --toggle-bar:  #15181b;
+    --shadow:      rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --text:        #c6cbd0;
+  --text-muted:  #8b9399;
+  --heading:     #e9edf0;
+  --link:        #7fb5db;
+  --link-hover:  #a9cfea;
+  --rule:        #2b3136;
+  --bg:          #15181b;
+  --bg-alt:      #1b1f23;
+  --masthead-bg: #15181b;
+  --panel:       #1a1e21;
+  --card-bg:     #1a1e21;
+  --avatar-bg:   #2a2f34;
+  --accent:      #c5494b;
+  --accent-2:    #8c1515;
+  --accent-hover:#d4585a;
+  --on-accent:   #ffffff;
+  --toggle-bg:   #c6cbd0;
+  --toggle-bar:  #15181b;
+  --shadow:      rgba(0, 0, 0, 0.5);
+}
+
+/* the embedded report is a separate document on a light ground;
+   soften the frame so it does not glare against a dark page */
+:root[data-theme="dark"] .demo-frame,
+:root:not([data-theme="light"]) .demo-frame { border-color: var(--rule); }
+
+/* ---- theme toggle ---- */
+.theme-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 1;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); background: var(--bg-alt); }
+.theme-toggle svg { width: 15px; height: 15px; display: block; }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
 }
